@@ -1,0 +1,135 @@
+//
+// Copyright(C) 1993-1996 Id Software, Inc.
+// Copyright(C) 2005-2014 Simon Howard
+// Copyright(C) 2021-2022 Graham Sanderson
+// Copyright(C) 2026 RadianceX (modified for micro-doom)
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// DESCRIPTION:
+//	Status bar code.
+//	Does the face/direction indicator animatin.
+//	Does palette indicators as well (red pain/berserk, bright pickup)
+//
+
+/**
+ * @file
+ * @brief Status bar code.
+ */
+
+#ifndef __STSTUFF_H__
+#define __STSTUFF_H__
+
+#include "doomtype.h"
+#include "d_event.h"
+#include "m_cheat.h"
+
+// Size of statusbar.
+// Now sensitive for scaling.
+#define ST_HEIGHT 32
+#define ST_WIDTH  SCREENWIDTH
+#define ST_Y      (SCREENHEIGHT - ST_HEIGHT)
+
+//
+// STATUS BAR
+//
+
+/**
+ * @brief Handle an input event of the status bar (cheat codes).
+ *
+ * Called by main loop.
+ *
+ * @param ev Input event.
+ * @return true if the event was used.
+ */
+boolean ST_Responder(event_t *ev);
+
+/**
+ * @brief Update the status bar by one tic.
+ *
+ * Called by main loop.
+ */
+void ST_Ticker(void);
+
+/**
+ * @brief Draw the status bar.
+ *
+ * Called by main loop.
+ *
+ * @param fullscreen true if the view covers the whole screen.
+ * @param refresh Redraw everything.
+ */
+void ST_Drawer(boolean fullscreen, boolean refresh);
+
+/**
+ * @brief Draw the frame rate.
+ *
+ * @param fps Frames per second.
+ */
+void ST_FpsDrawer(int fps);
+
+/**
+ * @brief Set up the status bar for a new level.
+ *
+ * Called when the console player is spawned on each level.
+ */
+void ST_Start(void);
+
+/**
+ * @brief Initialize the status bar graphics.
+ *
+ * Called by startup code.
+ */
+void ST_Init(void);
+
+/**
+ * @brief Select the palette for damage, pickup and radiation effects.
+ */
+void ST_doPaletteStuff(void);
+
+// States for status bar code.
+typedef enum
+{
+    AutomapState,
+    FirstPersonState
+
+} st_stateenum_t;
+
+// States for the chat code.
+typedef enum
+{
+    StartChatState,
+    WaitDestState,
+    GetChatState
+
+} st_chatstateenum_t;
+
+#if USE_FPS
+extern boolean show_fps;
+#endif
+extern cheatseq_t cheat_mus;
+extern cheatseq_t cheat_god;
+extern cheatseq_t cheat_ammo;
+extern cheatseq_t cheat_ammonokey;
+extern cheatseq_t cheat_noclip;
+extern cheatseq_t cheat_commercial_noclip;
+extern cheatseq_t cheat_powerup[7];
+extern cheatseq_t cheat_choppers;
+extern cheatseq_t cheat_clev;
+extern cheatseq_t cheat_mypos;
+
+/**
+ * @brief Draw the status bar widgets.
+ *
+ * @param refresh Redraw everything.
+ */
+void ST_drawWidgets(boolean refresh);
+#endif

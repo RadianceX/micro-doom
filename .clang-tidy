@@ -1,0 +1,24 @@
+# -readability-redundant-casting: MISRA C:2012 essential-type rules (10.x) want
+#   explicit casts that C itself considers redundant, e.g. (int)' '.
+# -performance-no-int-to-ptr: the WHX image is read through a fixed XIP address.
+Checks: >
+  -*,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.*,
+  -clang-analyzer-optin.performance.Padding,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -bugprone-narrowing-conversions,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-unused-parameters,
+  -misc-no-recursion,
+  readability-duplicate-include,
+  readability-redundant-*,
+  -readability-redundant-casting,
+  readability-misleading-indentation,
+  readability-else-after-return,
+  performance-*,
+  -performance-no-int-to-ptr
+HeaderFilterRegex: '(engine/platform|doom-[^/]+/source)/'
